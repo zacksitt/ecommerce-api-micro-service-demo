@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package discount;
+
+service DiscountService {
+  rpc ApplyDiscount (ApplyDiscountRequest) returns (ApplyDiscountResponse);
+}
+
+message ApplyDiscountRequest {
+  string code = 1;
+  double amount = 2;
+}
+
+message ApplyDiscountResponse {
+  double originalAmount = 1;
+  double discountAmount = 2;
+  double finalAmount = 3;
+  DiscountInfo discount = 4;
+}
+
+message DiscountInfo {
+  string id = 1;
+  string code = 2;
+  string description = 3;
+  double percentage = 4;
+  double fixedAmount = 5;
+  bool isActive = 6;
+}
+

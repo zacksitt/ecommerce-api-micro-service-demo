@@ -1,0 +1,21 @@
+{
+  "name": "ecommerce-micro-services",
+  "version": "1.0.0",
+  "description": "E-commerce microservices application",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd product-service && npm install && cd ../shopping-cart-service && npm install && cd ../discount-service && npm install && cd ../order-service && npm install && cd ../customer-service && npm install && cd ../api-gateway && npm install",
+    "build:all": "cd product-service && npm run build && cd ../shopping-cart-service && npm run build && cd ../discount-service && npm run build && cd ../order-service && npm run build && cd ../customer-service && npm run build && cd ../api-gateway && npm run build",
+    "start:product": "cd product-service && npm run start:dev",
+    "start:cart": "cd shopping-cart-service && npm run start:dev",
+    "start:discount": "cd discount-service && npm run start:dev",
+    "start:order": "cd order-service && npm run start:dev",
+    "start:customer": "cd customer-service && npm run start:dev",
+    "start:gateway": "cd api-gateway && npm run start:dev",
+    "start:all": "concurrently \"npm run start:product\" \"npm run start:cart\" \"npm run start:discount\" \"npm run start:order\" \"npm run start:customer\" \"npm run start:gateway\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
+
